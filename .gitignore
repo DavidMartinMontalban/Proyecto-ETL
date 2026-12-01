@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Datos: viven en el volumen de Databricks, nunca en Git
+*.csv
+*.gz
+*.xlsx
+*.json
+*.zip
+*.parquet
+datos_raw/
+
+# Excepción: muestras pequeñas (< 5 MB) sí se suben
+!muestras/**
