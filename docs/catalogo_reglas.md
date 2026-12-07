@@ -75,7 +75,7 @@
 | ID | Tabla.columna | Problema detectado | Regla aplicada | Dimensión | Acción |
 |---|---|---|---|---|---|
 | R30 | listings.id + _snapshot_date | Clave: filas = ids distintos en las 4 fotos | Repetido → cuarentena; no se deduplica entre fotos | Unicidad | Cuarentena |
-| R31 | listings.id, host_id, host_profile_id, calendar.listings_id | Valores de hasta 1,77·10¹⁸, más que la precisión de un double | Pasar a `bigint` | Validez | Corregir |
+| R31 | listings.id, host_id, host_profile_id, listings_id | Valores de hasta 1,77·10¹⁸, más que la precisión de un double | Pasar a `bigint` | Validez | Corregir |
 | R32 | listings.bathrooms | Vacío en el 48 % (100 % en septiembre); el número de `bathrooms_text` coincide en 48.834 de 48.841 | `banos` = número publicado o, si falta, el del texto; `banos_origen` (+44.499 filas) | Completitud | Corregir |
 | R33 | listings.host_since | Solo se publica en diciembre; único por anfitrión (0 conflictos) | Completar por `host_id` desde diciembre (91,8 %); `host_since_origen` | Completitud | Corregir |
 | R34 | listings.price | Texto `$1,234.00`: 0 % numérico | Quitar `$` y `,` → `precio` double (euros) | Validez | Corregir |
