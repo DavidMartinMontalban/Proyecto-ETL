@@ -18,3 +18,5 @@ notebooks/00_config.ipynb
 notebooks/01b_bronze_airbnb_ine.ipynb
 notebooks/02b_perfilado_airbnb_ine.ipynb
 notebooks/02a_perfilado_ayuntamiento.ipynb
+notebooks/03a_silver_ayuntamiento.ipynb
+notebooks/03b_silver_airbnb_ine.ipynb
