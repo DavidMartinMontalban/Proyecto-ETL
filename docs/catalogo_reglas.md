@@ -75,7 +75,7 @@
 | ID | Tabla.columna | Problema detectado | Regla aplicada | Dimensión | Acción |
 |---|---|---|---|---|---|
 | R30 | listings.id + _snapshot_date | Clave: filas = ids distintos en las 4 fotos | Repetido → cuarentena; no se deduplica entre fotos | Unicidad | Cuarentena |
-| R31 | listings.id, host_id, host_profile_id | Valores de hasta 1,77·10¹⁸, más que la precisión de un double | Pasar a `bigint` | Validez | Corregir |
+| R31 | listings.id, host_id, host_profile_id, calendar.listings_id | Valores de hasta 1,77·10¹⁸, más que la precisión de un double | Pasar a `bigint` | Validez | Corregir |
 | R32 | listings.bathrooms | Vacío en el 48 % (100 % en septiembre); el número de `bathrooms_text` coincide en 48.834 de 48.841 | `banos` = número publicado o, si falta, el del texto; `banos_origen` (+44.499 filas) | Completitud | Corregir |
 | R33 | listings.host_since | Solo se publica en diciembre; único por anfitrión (0 conflictos) | Completar por `host_id` desde diciembre (91,8 %); `host_since_origen` | Completitud | Corregir |
 | R34 | listings.price | Texto `$1,234.00`: 0 % numérico | Quitar `$` y `,` → `precio` double (euros) | Validez | Corregir |
@@ -90,8 +90,8 @@
 | R43 | listings (5 columnas `t`/`f`) | Booleanos como texto | Pasar a boolean | Validez | Corregir |
 | R44 | listings.host_response_rate, host_acceptance_rate | `NN%` y `N/A`: 0 % numérico | Double sin `%`; `N/A` → nulo (también en `host_response_time`) | Validez | Corregir |
 | R45 | listings.amenities, host_verifications | JSON válido (100 %) y lista de Python como texto | Pasar a `array<string>` | Consistencia | Corregir |
-| R46 | listings.maximum_nights, calendar.maximum_nights | Valor de relleno 11.111 (> 1.125): 5 y 365 filas | Pasa a nulo | Validez | Corregir |
-| R47 | listings (5 columnas de fecha) | Fechas como texto, 100 % ISO | Pasar a `date` | Validez | Corregir |
+| R46 | listings.maximum_nights, calendar.maximum_nights | Valores por encima de 1.125, el máximo de Airbnb: 11.111 en 4 filas y 1.489 en 1 (listings), 11.111 en 365 (calendar) | Pasa a nulo | Validez | Corregir |
+| R47 | listings (7 columnas de fecha) | Fechas como texto, 100 % ISO | Pasar a `date` | Validez | Corregir |
 | R50 | listings.has_availability, availability_* | `availability_365` = calendario en el 87,2 %; 2.961 de las 2.965 diferencias tienen `has_availability = f` | `anuncio_activo`; `disponibilidad_fiable = false` en los inactivos | Exactitud | Marcar |
  
 #### `bronze_airbnb_calendar` (8.438.629 filas, foto de septiembre) → `silver_calendario`
