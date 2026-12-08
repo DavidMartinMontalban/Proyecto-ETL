@@ -21,3 +21,5 @@ notebooks/02a_perfilado_ayuntamiento.ipynb
 notebooks/03a_silver_ayuntamiento.ipynb
 notebooks/03b_silver_airbnb_ine.ipynb
 notebooks/04_metricas_calidad.ipynb
+notebooks/01a_bronze_ayuntamiento.ipynb
+notebooks/05_reproceso_cuarentena.ipynb

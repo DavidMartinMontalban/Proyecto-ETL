@@ -1,6 +1,6 @@
 # Anexo · Informe de calidad
 
-Recoge lo que pide el apartado 5 del enunciado: perfilado inicial y problemas detectados, catálogo de reglas, métricas antes y después (tabla y gráfico) y resumen de la cuarentena. Todo sale de los notebooks del repositorio: perfilado en `02a` y `02b`, limpieza en `03a` y `03b`, métricas en `04_metricas_calidad` (metodología completa en `docs/metricas_calidad.md`) y reproceso de la cuarentena en `05_reproceso_cuarentena`.
+Recoge lo que pide el apartado 5 del enunciado: perfilado inicial y problemas detectados, catálogo de reglas, métricas antes y después (tabla y gráfico) y resumen de la cuarentena. Todo sale de los notebooks del repositorio: perfilado en `02a` y `02b`, limpieza en `03a` y `03b`, métricas en `04_metricas_calidad` (la metodología se explica en la sección 3) y reproceso de la cuarentena en `05_reproceso_cuarentena`.
 
 ---
 
@@ -229,14 +229,14 @@ Resultados de la tabla Delta `calidad_metricas` (una fila por tabla, columna y m
 
 ### Demostración del mecanismo (`05_reproceso_cuarentena`)
 
-Como con los datos reales no hay filas en cuarentena, el ciclo completo se demuestra sobre **copias** de `silver_poblacion` y `silver_listings` (`DEEP CLONE`): se inyecta una fila defectuosa por motivo, se comprueba que cae en su cuarentena con su motivo exacto, se corrige y se reintegra con `MERGE` y el duplicado se descarta.. Resultado (tabla `cuarentena_reproceso_log`):
+Como con los datos reales no hay filas en cuarentena, el ciclo completo se demuestra sobre **copias** de `silver_poblacion` y `silver_listings` (`DEEP CLONE`). Se inyecta una fila defectuosa por motivo y se comprueba que cae en su cuarentena con su motivo exacto (mismas condiciones que `03a` y `03b`). Después, las corregibles se reintegran con `MERGE` y el duplicado se descarta. Resultado (tabla `cuarentena_reproceso_log`):
 
-| Motivo | Tabla de cuarentena | Filas reales | Inyectadas | Reintegradas | Pendientes |
-|---|---|---|---|---|---|
-| `R06_num_personas_no_numerico` | `silver_poblacion_cuarentena` | 0 | 1 | 1 | 0 |
-| `R13_suma_sexos_distinta` | `silver_poblacion_cuarentena` | 0 | 1 | 1 | 0 |
-| `R30_anuncio_foto_duplicado` | `silver_listings_cuarentena` | 0 | 1 | 1 | 0 |
-| `R40_coordenada_fuera_madrid` | `silver_listings_cuarentena` | 0 | 1 | 1 | 0 |
+| Motivo | Tabla de cuarentena | Filas reales | Inyectadas | Acción | Resueltas | Pendientes |
+|---|---|---|---|---|---|---|
+| `R06_num_personas_no_numerico` | `silver_poblacion_cuarentena` | 0 | 1 | reintegrada | 1 | 0 |
+| `R13_suma_sexos_distinta` | `silver_poblacion_cuarentena` | 0 | 1 | reintegrada | 1 | 0 |
+| `R30_anuncio_foto_duplicado` | `silver_listings_cuarentena` | 0 | 1 | descartada | 1 | 0 |
+| `R40_coordenada_fuera_madrid` | `silver_listings_cuarentena` | 0 | 1 | reintegrada | 1 | 0 |
 
 - **Antes y después del reproceso** se cumple silver + cuarentena = bronze + filas inyectadas.
 - **R30** no crea un anuncio nuevo: el duplicado actualiza el existente (su precio), como corresponde a una clave repetida.
