@@ -105,7 +105,7 @@
  
 | ID | Tabla.columna | Problema detectado | Regla aplicada | Dimensión | Acción |
 |---|---|---|---|---|---|
-| R51 | ine_alquiler.Nombre, ine_vt_municipio.Nombre | Espacios sobrantes en el 100 %; territorio y medida en un solo texto | `trim`; separar `territorio` y `medida` | Consistencia | Corregir |
+| R51 | ine_alquiler.Nombre, ine_vt_municipio.Nombre | Nombre con espacios sobrantes (también dobles o un tabulador antes del punto, en «Zarza-Perrunal, La») y medida en distinta posición | Espacios colapsados y trim; se separa en territorio y medida por los puntos | Consistencia | Corregir |
 | R52 | ine_alquiler.Fecha/Anyo, ine_vt_municipio.Anyo/FK_Periodo | `Fecha` en milisegundos UTC da el año anterior (8.160 de 8.160); periodo en dos columnas | `anyo` y `periodo` (`AAAAMmm`); clave (`COD`, periodo); repetido → cuarentena | Validez | Corregir |
 | R53 | ine_alquiler.Nombre (Madrid) | 21 distritos × 2 medidas como «Madrid distrito NN» | `cod_distrito` por número de distrito | Integridad referencial | Enriquecer |
 | R54 | ine_vt_municipio.COD | 60 territorios con nombre repetido; el municipio de Madrid = suma de los distritos de la tabla 5 | Madrid por `COD`: `VTE4059`, `VTE15969` y `VTE15968` | Exactitud | Corregir |
