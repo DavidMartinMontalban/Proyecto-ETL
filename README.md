@@ -38,12 +38,9 @@ Los ficheros originales no se incluyen en el repositorio: se descargan al volume
 |---|---|
 | `notebooks/` | Los notebooks del pipeline (ver «Orden de ejecución») |
 | `scripts/descarga_local.py` | Descarga en el ordenador los dos Excel del INE que Databricks Free Edition no puede bajar (solo usa la librería estándar de Python) |
-| `docs/catalogo_reglas.md` | Catálogo de reglas de calidad R01–R55 |
-| `docs/metricas_calidad.md` | Metodología de las métricas de calidad: dimensiones, cómo se mide cada una y cómo se agregan |
-| `docs/informe_calidad.md` · `.pdf` | Informe de calidad (anexo de la memoria): perfilado, reglas, métricas antes y después y cuarentena |
+| `docs/informe_calidad.md` | Informe de calidad (anexo de la memoria): perfilado, catálogo de reglas R01–R55, metodología y resultados de las métricas antes y después, y cuarentena |
 | `docs/indice_calidad.png` | Gráfico del índice de calidad antes y después |
 | `docs/memoria/` | Memoria del trabajo |
-| `docs/diagramas/` | Diagramas del pipeline |
 
 ## Cómo ejecutarlo
 
