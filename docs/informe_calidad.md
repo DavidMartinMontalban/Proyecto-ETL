@@ -1,13 +1,13 @@
 # Anexo · Informe de calidad
 
-Recoge lo que pide el apartado 5 del enunciado: perfilado inicial y problemas detectados, catálogo de reglas, métricas antes y después (tabla y gráfico) y resumen de la cuarentena. Todo sale de los notebooks del repositorio: perfilado en `02a` y `02b`, limpieza en `03a` y `03b`, y métricas en `04_metricas_calidad` (metodología completa en `docs/metricas_calidad.md`).
+Recoge lo que pide el apartado 5 del enunciado: perfilado inicial y problemas detectados, catálogo de reglas, métricas antes y después (tabla y gráfico) y resumen de la cuarentena. Todo sale de los notebooks del repositorio: perfilado en `02a` y `02b`, limpieza en `03a` y `03b`, métricas en `04_metricas_calidad` (metodología completa en `docs/metricas_calidad.md`) y reproceso de la cuarentena en `05_reproceso_cuarentena`.
 
 ---
 
 ## 1. Perfilado inicial y problemas detectados
- 
+
 ### 1.1 Tablas bronze perfiladas
- 
+
 | Fuente | Tabla bronze | Filas | Columnas | Reglas |
 |---|---|---|---|---|
 | Ayuntamiento de Madrid | `bronze_distritos` | 21 | 6 | R01–R04 |
@@ -20,11 +20,11 @@ Recoge lo que pide el apartado 5 del enunciado: perfilado inicial y problemas de
 | INE | `bronze_ine_vt_municipio` | 98.436 | 11 | R51, R52, R54 |
 | INE | `bronze_ine_vt_distrito` | 20.920 | 19 | R55 |
 | INE | `bronze_ine_vt_seccion` | 72.954 | 19 | R55 |
- 
+
 De cada tabla se obtuvo: filas y columnas, tipos, % de nulos y vacíos, valores distintos, mínimo y máximo, valores más frecuentes y patrones de formato.
 
 ### 1.2 Problemas detectados por dimensión
- 
+
 | Dimensión | Ayuntamiento | Airbnb | INE | Total | Problemas principales |
 |---|---|---|---|---|---|
 | Validez | 8 | 11 | 1 | **20** | Números y fechas que no se leen con su tipo: punto de miles, coma decimal, `$1,234.00`, `95%`, fechas en español, con hora o en formato `.ics`; valores de relleno (11.111 noches) |
@@ -39,8 +39,6 @@ De cada tabla se obtuvo: filas y columnas, tipos, % de nulos y vacíos, valores 
 
 ## 2. Catálogo de reglas
 
-Formato del enunciado (§4.4). Cada ID se usa igual en el código de silver, en la columna `motivo` de la cuarentena y en la memoria.
-
 - **Acciones:** *Corregir* (se arregla con seguridad) · *Marcar* (se conserva y se añade un indicador) · *Cuarentena* (se aparta a `silver_<entidad>_cuarentena` con `motivo` y fecha de ingesta) · *Enriquecer* (se añade una clave o un dato de otra fuente) · *Control* (`assert` que detiene el notebook si no se cumple).
 
 ### Ayuntamiento (R01–R29)
@@ -53,9 +51,9 @@ Formato del enunciado (§4.4). Cada ID se usa igual en el código de silver, en 
 | R02 | distritos.COD_DIS, COD_DIS_TX | El mismo código en dos formatos (`3` y `03`) | `cod_distrito` de 2 cifras y `cudis` = `28079` + código | Consistencia | Corregir |
 | R03 | distritos.NOMBRE | Nombres escritos distinto entre fuentes (`Fuencarral - El Pardo` / `Distrito de Fuencarral-El Pardo`) | `nombre_norm` como clave de cruce (minúsculas, sin «Distrito de», guion sin espacios, sin tildes) | Consistencia | Corregir |
 | R04 | distritos.COD_DIS_TX | Clave: 21 filas y 21 códigos | Una fila por distrito; repetido → cuarentena | Unicidad | Cuarentena |
- 
+
 #### `bronze_poblacion` (1.179 filas = 131 barrios × 9 fechas) → `silver_barrios` y `silver_poblacion`
- 
+
 | ID | Tabla.columna | Problema detectado | Regla aplicada | Dimensión | Acción |
 |---|---|---|---|---|---|
 | R05 | poblacion.num_personas, _hombres, _mujeres | Punto de miles en 1.178, 1.150 y 1.152 de 1.179 filas (`23.410`) | Quitar el punto y pasar a entero | Validez | Corregir |
@@ -67,9 +65,9 @@ Formato del enunciado (§4.4). Cada ID se usa igual en el código de silver, en 
 | R11 | poblacion.cod_barrio + fecha | Clave: 131 × 9 = 1.179, 0 repetidas | Repetido → cuarentena | Unicidad | Cuarentena |
 | R12 | poblacion.cod_distrito, cod_barrio | Deben existir en los maestros (0 sin cruce) | Anti-join; sin cruce → cuarentena | Integridad referencial | Cuarentena |
 | R13 | poblacion.num_personas | Total = hombres + mujeres (0 descuadres) | Descuadre → cuarentena; restricción `suma_sexos` | Consistencia | Cuarentena |
- 
+
 #### `bronze_licencias_vut` (1.031 filas) → `silver_licencias_vut`
- 
+
 | ID | Tabla.columna | Problema detectado | Regla aplicada | Dimensión | Acción |
 |---|---|---|---|---|---|
 | R14 | licencias.COD_NDP | No es clave: 869 distintos en 1.031 filas; 109 repetidos (271 filas, licencias distintas del mismo edificio) | No se deduplica; indicador `ndp_repetido` | Unicidad | Marcar |
@@ -82,9 +80,9 @@ Formato del enunciado (§4.4). Cada ID se usa igual en el código de silver, en 
 | R21 | licencias.RESOLUCION_LU, DECRETO_LF | Fechas con hora (1.031 y 877 filas) | Pasar a `date` | Validez | Corregir |
 | R22 | licencias.UNIDADES_VUT | Número como texto (de 1 a 48) | Entero; no numérico o < 1 → cuarentena | Validez | Cuarentena |
 | R29 | licencias.DECRETO_LF, RESOLUCION_LF | Nombres cruzados: en LU la fecha está en `RESOLUCION_LU`; en LF, en `DECRETO_LF` (877) | Intercambiar los nombres de las columnas LF | Consistencia | Corregir |
- 
+
 #### `bronze_calendario_laboral` (3 ficheros `.ics`, 682 líneas) → `silver_festivos`
- 
+
 | ID | Tabla.columna | Problema detectado | Regla aplicada | Dimensión | Acción |
 |---|---|---|---|---|---|
 | R23 | calendario.value | Una línea del `.ics` por fila: fecha y nombre en filas distintas (42 eventos) | Un registro por evento; incompleto → cuarentena | Validez | Corregir |
@@ -95,9 +93,9 @@ Formato del enunciado (§4.4). Cada ID se usa igual en el código de silver, en 
 | R28 | calendario.SUMMARY | El 3 de abril de 2026 viene como «Jueves Santo» (repite el del 2 de abril) | Corregir a «Viernes Santo» | Exactitud | Corregir |
 
 ### Airbnb e INE (R30–R55)
- 
+
 #### `bronze_airbnb_listings` (93.435 filas, 4 fotos) → `silver_listings`
- 
+
 | ID | Tabla.columna | Problema detectado | Regla aplicada | Dimensión | Acción |
 |---|---|---|---|---|---|
 | R30 | listings.id + _snapshot_date | Clave: filas = ids distintos en las 4 fotos | Repetido → cuarentena; no se deduplica entre fotos | Unicidad | Cuarentena |
@@ -119,28 +117,29 @@ Formato del enunciado (§4.4). Cada ID se usa igual en el código de silver, en 
 | R46 | listings.maximum_nights, calendar.maximum_nights | Valores por encima de 1.125, el máximo de Airbnb: 11.111 en 4 filas y 1.489 en 1 (listings), 11.111 en 365 (calendar) | Pasa a nulo | Validez | Corregir |
 | R47 | listings (7 columnas de fecha) | Fechas como texto, 100 % ISO | Pasar a `date` | Validez | Corregir |
 | R50 | listings.has_availability, availability_* | `availability_365` = calendario en el 87,2 %; 2.961 de las 2.965 diferencias tienen `has_availability = f` | `anuncio_activo`; `disponibilidad_fiable = false` en los inactivos | Exactitud | Marcar |
- 
+
 #### `bronze_airbnb_calendar` (8.438.629 filas, foto de septiembre) → `silver_calendario`
- 
+
 | ID | Tabla.columna | Problema detectado | Regla aplicada | Dimensión | Acción |
 |---|---|---|---|---|---|
 | R48 | calendar.listing_id + date | Clave: 365–367 días por anuncio, 0 repetidos | Repetido → cuarentena | Unicidad | Cuarentena |
 | R49 | calendar.date, available, minimum_nights, maximum_nights | Fechas, `t`/`f` y números como texto | `date`, boolean e int | Validez | Corregir |
- 
+
 #### `bronze_ine_alquiler_distrito` (8.160 filas) y `bronze_ine_vt_municipio` (98.436 filas) → `silver_ine_alquiler` y `silver_ine_vt_municipio`
- 
+
 | ID | Tabla.columna | Problema detectado | Regla aplicada | Dimensión | Acción |
 |---|---|---|---|---|---|
 | R51 | ine_alquiler.Nombre, ine_vt_municipio.Nombre | Nombre con espacios sobrantes (también dobles o un tabulador antes del punto, en «Zarza-Perrunal, La») y medida en distinta posición | Espacios colapsados y trim; se separa en territorio y medida por los puntos | Consistencia | Corregir |
 | R52 | ine_alquiler.Fecha/Anyo, ine_vt_municipio.Anyo/FK_Periodo | `Fecha` en milisegundos UTC da el año anterior (8.160 de 8.160); periodo en dos columnas | `anyo` y `periodo` (`AAAAMmm`); clave (`COD`, periodo); repetido → cuarentena | Validez | Corregir |
 | R53 | ine_alquiler.Nombre (Madrid) | 21 distritos × 2 medidas como «Madrid distrito NN» | `cod_distrito` por número de distrito | Integridad referencial | Enriquecer |
 | R54 | ine_vt_municipio.COD | 60 territorios con nombre repetido; el municipio de Madrid = suma de los distritos de la tabla 5 | Madrid por `COD`: `VTE4059`, `VTE15969` y `VTE15968` | Exactitud | Corregir |
- 
+
 #### `bronze_ine_vt_distrito` (20.920) y `bronze_ine_vt_seccion` (72.954) → `silver_ine_vt_distrito` y `silver_ine_vt_seccion`
- 
+
 | ID | Tabla.columna | Problema detectado | Regla aplicada | Dimensión | Acción |
 |---|---|---|---|---|---|
 | R55 | ine_vt_distrito, ine_vt_seccion (nota3, nota4, códigos) | Notas en texto: `nota3` en los 6.577 sin viviendas y `nota4` en 322 con secreto estadístico; columnas vacías o constantes | Notas → booleanos; códigos como texto; `cod_distrito` para Madrid | Consistencia | Corregir |
+
 ---
 
 ## 3. Métricas antes y después
@@ -149,11 +148,19 @@ Formato del enunciado (§4.4). Cada ID se usa igual en el código de silver, en 
 
 - **Dimensiones:** las seis de clase (completitud, validez, consistencia, unicidad, exactitud y actualidad). La integridad referencial se mide como métrica de consistencia («¿coincide entre sistemas?»).
 - **Antes y después con la misma función:** cada medida se calcula sobre bronze, con el valor tal cual llegó, y sobre silver. La diferencia es el efecto de la limpieza.
-- **Cada dimensión solo donde tiene sentido:** validez en columnas que no son texto, consistencia en las que tienen una forma acordada, unicidad solo en la clave, exactitud solo donde hay una referencia externa.
+
+| Dimensión | Qué detalla |
+|---|---|
+| **Completitud** | Las filas conservadas (las 10 tablas) y las columnas obligatorias de cada tabla, con en qué columnas **no** se mide y por qué |
+| **Validez** | Cada columna con el tipo y el rango que se le exige |
+| **Consistencia** | Dos tablas: la **forma correcta** de cada columna y la **integridad referencial**, con cada columna y el maestro contra el que se cruza |
+| **Unicidad** | La clave de cada tabla |
+| **Exactitud** | Las 4 comparaciones con referencia externa |
+| **Actualidad** | La columna de fecha que se usa en cada tabla |
+
 - **Un defecto cuenta una sola vez:** validez, consistencia e integridad se miden sobre los valores informados; un vacío es incompleto, no inválido.
-- **Validez = se puede leer con su tipo:** una fecha ISO guardada como texto es válida antes; `$1,234.00` o `23.410` no lo son.
 - **Resumen:** cada dimensión de una tabla es el % de comprobaciones superadas (Σ ok / Σ n); el índice de una tabla es la media de sus dimensiones (cada una pesa igual); cada dimensión del proyecto es la media de las tablas que la miden, y el índice del proyecto, la media de esas dimensiones.
-- **Control:** el notebook se para si alguna métrica empeora. Única excepción justificada: la completitud de `maximum_nights` del calendario baja exactamente en los 365 valores de relleno que R46 convierte en nulo.
+- **Control:** el notebook se para si alguna métrica empeora.
 
 Resultados de la tabla Delta `calidad_metricas` (una fila por tabla, columna y métrica, con `n`, `ok` y % antes y después, y `fecha_calculo`).
 
@@ -175,7 +182,7 @@ Resultados de la tabla Delta `calidad_metricas` (una fila por tabla, columna y m
 «—»: la dimensión no se mide en esa tabla porque no hay referencia externa con la que comparar.
 
 ### 3.3 Resultado del proyecto
- 
+
 | Dimensión | Antes | Después |
 |---|---|---|
 | Completitud | 98,85 | 99,83 |
@@ -190,16 +197,6 @@ Resultados de la tabla Delta `calidad_metricas` (una fila por tabla, columna y m
 ### 3.4 Lectura de los resultados
 
 - **El problema de las fuentes eran los formatos, no los huecos ni los duplicados.** Completitud (98,9 %) y unicidad (100 %) ya eran altas en origen. Las dimensiones bajas eran **validez (63,3 %)**, valores que no se leían con su tipo, y **consistencia (60,7 %)**, el mismo dato escrito de varias formas o sin clave para cruzar. La limpieza lleva las dos al 100 %.
-- **Las tablas que más mejoran:** festivos (53 → 100: el `.ics` no tiene fechas ni nombres utilizables hasta reconstruirlo), municipio del INE (70 → 100: buscar Madrid por su nombre mezcla municipio y provincia) y población (71 → 100: punto de miles y fecha en español).
-- **Las métricas detectaron un defecto que la limpieza no cubría:** un tabulador en el nombre de un municipio («Zarza-Perrunal, La»). Se amplió R51 y la consistencia pasó de 99,99 % a 100 %.
-
-**Cifras que no llegan al 100 % después, y por qué**
-
-| Tabla · métrica | Después | Motivo |
-|---|---|---|
-| `silver_listings` · completitud de `host_since` | ≈ 94 % | Anfitriones que no aparecen en la foto de diciembre, la única que lo publica |
-| `silver_listings` · completitud de `banos` | ≈ 99,9 % | 93 anuncios no publican baños ni en número ni en texto |
-| `silver_listings` · integridad de `cod_barrio` | 99,94 % | Ambroz (56 anuncios) no tiene equivalencia en el maestro de barrios |
 
 **Actualidad** (antes = después: la limpieza no hace más reciente un dato)
 
@@ -209,11 +206,11 @@ Resultados de la tabla Delta `calidad_metricas` (una fila por tabla, columna y m
 | Padrón (población) | 1 de enero de 2026 |
 | INE · viviendas turísticas | Periodo 2026M05 (semestral) |
 | INE · índice de alquiler | Año 2024 |
- 
+
 ---
- 
+
 ## 4. Resumen de la cuarentena
- 
+
 | Tabla de cuarentena | Motivos posibles | Filas |
 |---|---|---|
 | `silver_distritos_cuarentena` | `R04_distrito_duplicado` | 0 |
@@ -225,7 +222,22 @@ Resultados de la tabla Delta `calidad_metricas` (una fila por tabla, columna y m
 | `silver_calendario_cuarentena` | `R48_dia_duplicado` | 0 |
 | `silver_ine_alquiler_cuarentena` | `R52_serie_periodo_duplicada` | 0 |
 | `silver_ine_vt_municipio_cuarentena` | `R52_serie_periodo_duplicada` | 0 |
- 
-`silver_ine_vt_distrito` y `silver_ine_vt_seccion` no tienen cuarentena: R55 solo corrige, y su clave se comprueba con `assert`.
- 
+
+`silver_ine_vt_distrito` y `silver_ine_vt_seccion` no tienen cuarentena.
+
 **Por qué está vacía.** Con los datos reales, todo lo que se encontró se pudo **corregir o marcar** sin perder información: los valores de relleno pasan a nulo (R46), Ambroz conserva su distrito (R42) y los precios atípicos se marcan (R35). La cuarentena queda para lo que no se puede corregir con seguridad. Su funcionamiento se comprueba en cada tabla con `assert` silver + cuarentena = bronze, y la métrica **% filas conservadas** es 100 % en las 10 tablas.
+
+### Demostración del mecanismo (`05_reproceso_cuarentena`)
+
+Como con los datos reales no hay filas en cuarentena, el ciclo completo se demuestra sobre **copias** de `silver_poblacion` y `silver_listings` (`DEEP CLONE`): se inyecta una fila defectuosa por motivo, se comprueba que cae en su cuarentena con su motivo exacto, se corrige y se reintegra con `MERGE`. Resultado (tabla `cuarentena_reproceso_log`):
+
+| Motivo | Tabla de cuarentena | Filas reales | Inyectadas | Reintegradas | Pendientes |
+|---|---|---|---|---|---|
+| `R06_num_personas_no_numerico` | `silver_poblacion_cuarentena` | 0 | 1 | 1 | 0 |
+| `R13_suma_sexos_distinta` | `silver_poblacion_cuarentena` | 0 | 1 | 1 | 0 |
+| `R30_anuncio_foto_duplicado` | `silver_listings_cuarentena` | 0 | 1 | 1 | 0 |
+| `R40_coordenada_fuera_madrid` | `silver_listings_cuarentena` | 0 | 1 | 1 | 0 |
+
+- **Antes y después del reproceso** se cumple silver + cuarentena = bronze + filas inyectadas.
+- **R30** no crea un anuncio nuevo: el duplicado actualiza el existente (su precio), como corresponde a una clave repetida.
+- **Idempotencia:** repetir los `MERGE` no cambia el número de filas.
