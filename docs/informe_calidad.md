@@ -229,7 +229,7 @@ Resultados de la tabla Delta `calidad_metricas` (una fila por tabla, columna y m
 
 ### Demostración del mecanismo (`05_reproceso_cuarentena`)
 
-Como con los datos reales no hay filas en cuarentena, el ciclo completo se demuestra sobre **copias** de `silver_poblacion` y `silver_listings` (`DEEP CLONE`): se inyecta una fila defectuosa por motivo, se comprueba que cae en su cuarentena con su motivo exacto, se corrige y se reintegra con `MERGE`. Resultado (tabla `cuarentena_reproceso_log`):
+Como con los datos reales no hay filas en cuarentena, el ciclo completo se demuestra sobre **copias** de `silver_poblacion` y `silver_listings` (`DEEP CLONE`): se inyecta una fila defectuosa por motivo, se comprueba que cae en su cuarentena con su motivo exacto, se corrige y se reintegra con `MERGE` y el duplicado se descarta.. Resultado (tabla `cuarentena_reproceso_log`):
 
 | Motivo | Tabla de cuarentena | Filas reales | Inyectadas | Reintegradas | Pendientes |
 |---|---|---|---|---|---|
