@@ -192,7 +192,7 @@ Resultados de la tabla Delta `calidad_metricas` (una fila por tabla, columna y m
 | Exactitud | 81,23 | 100 |
 | **Índice del proyecto** | **80,81** | **99,97** |
 
-![Índice de calidad antes y después por tabla y del proyecto](docs/indice_calidad.png)
+![Índice de calidad antes y después por tabla y del proyecto](indice_calidad.png)
 
 ### 3.4 Lectura de los resultados
 
