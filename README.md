@@ -75,7 +75,7 @@ Los notebooks `01a` y `01b` descargan los originales al volumen `raw` (`/Volumes
 | `01a` | Ayuntamiento · Distritos | `ayto_distritos/distritos.xlsx` | XLSX |
 | `01a` | Ayuntamiento · Población por distrito y barrio | `ayto_poblacion/poblacion_distrito_barrio.csv` | CSV (`;`) |
 | `01a` | Ayuntamiento · Viviendas de uso turístico | `ayto_licencias/viviendas_uso_turistico.xlsx` | XLSX |
-| `01a` | Ayuntamiento · Calendario laboral 2024, 2025 y 2026 | `ayto_calendario/calendario_<año>.ics` | iCalendar |
+| `01a` | Ayuntamiento · Calendario laboral 2024, 2025, 2026 y 2027 | `ayto_calendario/calendario_<año>.ics` | iCalendar |
 | `01b` | Inside Airbnb · Anuncios (4 fotos) | `airbnb/<foto>/listings.csv.gz` | CSV comprimido |
 | `01b` | Inside Airbnb · Calendario (última foto) | `airbnb/2026-09-17/calendar.csv.gz` | CSV comprimido |
 | `01b` | INE · Alquiler por distritos (API, tabla 59061) | `ine_alquiler/ine_alquiler_59061.json` | JSON |
@@ -90,7 +90,7 @@ Cada respuesta correcta de las APIs del INE se copia también en `api_fallback/`
 
 - **Cada notebook termina con comprobaciones (`assert`)**: si algo no cuadra, se para con un mensaje que dice qué falla.
 - **`ingesta_log`** tiene una fila por tabla bronze cargada, con su origen y su número de filas.
-- **`04_metricas_calidad`** muestra el índice de calidad del proyecto: 80,39 antes y 99,97 después. También comprueba que ninguna métrica empeora.
+- **`04_metricas_calidad`** muestra el índice de calidad del proyecto: 80,81 antes y 99,97 después. También comprueba que ninguna métrica empeora.
 - **`05_reproceso_cuarentena`** termina con las copias borradas y las tablas reales intactas.
 
 ### Si algo falla
@@ -128,6 +128,6 @@ Se cambian en la celda indicada, sin tocar el resto del código:
 Los resultados completos están en [`docs/informe_calidad.md`](docs/informe_calidad.md). Resumen:
 
 - Se han identificado **55 problemas de calidad** y se han tratado con las reglas R01–R55.
-- El índice de calidad del proyecto pasa de **80,39** (bronze) a **99,97** (silver).
+- El índice de calidad del proyecto pasa de **80,81** (bronze) a **99,97** (silver).
 - Con los datos reales, las 9 tablas de cuarentena quedan **vacías**: silver + cuarentena = bronze en todas las tablas.
 - `05_reproceso_cuarentena` demuestra que el ciclo funciona: inyecta una fila defectuosa por motivo (R06, R13, R30 y R40), comprueba que cae en su cuarentena con su motivo exacto, la corrige, la reintegra con `MERGE` y verifica que repetirlo no duplica nada.

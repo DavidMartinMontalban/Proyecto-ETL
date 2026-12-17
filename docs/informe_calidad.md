@@ -13,7 +13,7 @@ Recoge lo que pide el apartado 5 del enunciado: perfilado inicial y problemas de
 | Ayuntamiento de Madrid | `bronze_distritos` | 21 | 6 | R01–R04 |
 | Ayuntamiento de Madrid | `bronze_poblacion` | 1.179 | 10 | R05–R13 |
 | Ayuntamiento de Madrid | `bronze_licencias_vut` | 1.031 | 12 | R14–R22, R29 |
-| Ayuntamiento de Madrid | `bronze_calendario_laboral` | 682 líneas (42 eventos) | 1 | R23–R28 |
+| Ayuntamiento de Madrid | `bronze_calendario_laboral` | 872 líneas (56 eventos) | 1 | R23–R28 |
 | Inside Airbnb | `bronze_airbnb_listings` | 93.435 (4 fotos) | 90 | R30–R47, R50 |
 | Inside Airbnb | `bronze_airbnb_calendar` | 8.438.629 | 5 | R31, R46, R48, R49 |
 | INE | `bronze_ine_alquiler_distrito` | 8.160 | 11 | R51–R53 |
@@ -81,15 +81,15 @@ De cada tabla se obtuvo: filas y columnas, tipos, % de nulos y vacíos, valores 
 | R22 | licencias.UNIDADES_VUT | Número como texto (de 1 a 48) | Entero; no numérico o < 1 → cuarentena | Validez | Cuarentena |
 | R29 | licencias.DECRETO_LF, RESOLUCION_LF | Nombres cruzados: en LU la fecha está en `RESOLUCION_LU`; en LF, en `DECRETO_LF` (877) | Intercambiar los nombres de las columnas LF | Consistencia | Corregir |
 
-#### `bronze_calendario_laboral` (3 ficheros `.ics`, 682 líneas) → `silver_festivos`
+#### `bronze_calendario_laboral` (4 ficheros `.ics`, 872 líneas) → `silver_festivos`
 
 | ID | Tabla.columna | Problema detectado | Regla aplicada | Dimensión | Acción |
 |---|---|---|---|---|---|
-| R23 | calendario.value | Una línea del `.ics` por fila: fecha y nombre en filas distintas (42 eventos) | Un registro por evento; incompleto → cuarentena | Validez | Corregir |
-| R24 | calendario.DTSTART | 2 formatos: `DTSTART:AAAAMMDDTHHMMSS` (28) y `DTSTART;VALUE=DATE:AAAAMMDD` (14) | 8 dígitos → `date`; no válida → cuarentena | Validez | Corregir |
+| R23 | calendario.value | Una línea del `.ics` por fila: fecha y nombre en filas distintas (56 eventos) | Un registro por evento; incompleto → cuarentena | Validez | Corregir |
+| R24 | calendario.DTSTART | 2 formatos: `DTSTART:AAAAMMDDTHHMMSS` (28 en 2024 y 205) y `DTSTART;VALUE=DATE:AAAAMMDD` (28 en 2026 y 2027) | 8 dígitos → `date`; no válida → cuarentena | Validez | Corregir |
 | R25 | calendario.SUMMARY | Nombre de festivo vacío (0 casos) | `trim`; vacío → cuarentena | Completitud | Cuarentena |
-| R26 | calendario (fecha) | Fecha repetida (0 casos: 42 fechas distintas) | Repetida → cuarentena | Unicidad | Cuarentena |
-| R27 | calendario (año) | Se esperan 14 festivos por año (2024, 2025 y 2026) | `assert`: si un año no tiene 14, el notebook falla | Completitud | Control |
+| R26 | calendario (fecha) | Fecha repetida (0 casos: 56 fechas distintas) | Repetida → cuarentena | Unicidad | Cuarentena |
+| R27 | calendario (año) | Se esperan 14 festivos por año (2024, 2025, 2026 y 2027) | `assert`: si un año no tiene 14, el notebook falla | Completitud | Control |
 | R28 | calendario.SUMMARY | El 3 de abril de 2026 viene como «Jueves Santo» (repite el del 2 de abril) | Corregir a «Viernes Santo» | Exactitud | Corregir |
 
 ### Airbnb e INE (R30–R55)
@@ -171,7 +171,7 @@ Resultados de la tabla Delta `calidad_metricas` (una fila por tabla, columna y m
 | `silver_distritos` | 100 → 100 | 0 → 100 | 100 → 100 | 100 → 100 | — | **75 → 100** |
 | `silver_poblacion` | 100 → 100 | 1,21 → 100 | 51,91 → 100 | 100 → 100 | 99,92 → 100 | **70,61 → 100** |
 | `silver_licencias_vut` | 100 → 100 | 35,08 → 100 | 65,25 → 100 | 100 → 100 | — | **75,08 → 100** |
-| `silver_festivos` | 100 → 100 | 0 → 100 | 0 → 100 | 100 → 100 | 66,67 → 100 | **53,33 → 100** |
+| `silver_festivos` | 100 → 100 | 0 → 100 | 0 → 100 | 100 → 100 | 75 → 100 | **55 → 100** |
 | `silver_listings` | 88,46 → 98,27 | 96,33 → 100 | 96,21 → 99,97 | 100 → 100 | — | **95,25 → 99,56** |
 | `silver_calendario` | 100 → 100 | 100 → 100 | 100 → 100 | 100 → 100 | — | **100 → 100** |
 | `silver_ine_alquiler` | 100 → 100 | 100 → 100 | 0 → 100 | 100 → 100 | — | **75 → 100** |
@@ -189,10 +189,10 @@ Resultados de la tabla Delta `calidad_metricas` (una fila por tabla, columna y m
 | Validez | 63,26 | 100 |
 | Consistencia | 60,69 | 100 |
 | Unicidad | 100 | 100 |
-| Exactitud | 79,15 | 100 |
-| **Índice del proyecto** | **80,39** | **99,97** |
+| Exactitud | 81,23 | 100 |
+| **Índice del proyecto** | **80,81** | **99,97** |
 
-![Índice de calidad antes y después por tabla y del proyecto](indice_calidad.png)
+![Índice de calidad antes y después por tabla y del proyecto](docs/indice_calidad.png)
 
 ### 3.4 Lectura de los resultados
 
