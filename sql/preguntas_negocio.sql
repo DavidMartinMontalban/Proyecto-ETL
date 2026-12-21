@@ -86,7 +86,7 @@ JOIN dim_anuncio a USING (sk_anuncio)
 GROUP BY a.licencia_categoria
 ORDER BY anuncios DESC;
 
--- P2.2 · Drill-across por distrito de anuncios que necesitan licencia, los de vivienda completa y corta estancia, frente a viviendas con licencia municipal
+-- P2.2 ·  Cruce entre hechos por distrito de anuncios que necesitan licencia, los de vivienda completa y corta estancia, frente a viviendas con licencia municipal
 WITH foto AS (
   SELECT * FROM fact_anuncio_foto WHERE fecha_foto = (SELECT MAX(fecha_foto) FROM fact_anuncio_foto)
 ),
@@ -231,3 +231,15 @@ LEFT JOIN cambios c USING (sk_geografia)
 WHERE g.sk_geografia <> -1
 GROUP BY g.distrito
 ORDER BY saldo;
+
+-- P5.3 · Cómo era el anuncio 12745724 el 2026-07-01 frente a su versión vigente
+
+SELECT 'A 2026-07-01' AS momento, id_anuncio, host_id, tipo_propiedad, licencia_categoria, codigo_nacional,
+       valido_desde, valido_hasta
+FROM dim_anuncio
+WHERE id_anuncio = 12745724 AND DATE'2026-07-01' >= valido_desde AND DATE'2026-07-01' < valido_hasta
+UNION ALL
+SELECT 'Versión vigente', id_anuncio, host_id, tipo_propiedad, licencia_categoria, codigo_nacional,
+       valido_desde, valido_hasta
+FROM dim_anuncio
+WHERE id_anuncio = 12745724 AND es_actual
