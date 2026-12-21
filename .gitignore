@@ -233,3 +233,7 @@ datos_raw/
 
 # Excepción: muestras pequeñas (< 5 MB) sí se suben
 !muestras/**
+
+# Excepciones del T2: evidencias de las consultas y dashboards
+!docs/evidencias/**
+!dashboards/**
