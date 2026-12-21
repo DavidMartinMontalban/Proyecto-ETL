@@ -13,6 +13,13 @@
       "queryLines": [
         "SELECT * FROM workspace.vut_madrid.vw_densidad_vs_alquiler"
       ]
+    },
+    {
+      "name": "06dd32bb",
+      "displayName": "Conjunto anuncios_vs_ine",
+      "queryLines": [
+        "SELECT * FROM workspace.vut_madrid.vw_anuncios_vs_ine"
+      ]
     }
   ],
   "pages": [
@@ -56,6 +63,9 @@
               "encodings": {
                 "x": {
                   "fieldName": "distrito",
+                  "axis": {
+                    "title": "Distrito"
+                  },
                   "scale": {
                     "type": "categorical",
                     "sort": {
@@ -283,7 +293,7 @@
             "name": "distrito",
             "queries": [
               {
-                "name": "dashboards/01f1fc6a05a116bebbf5b7829add414b/datasets/01f1fc6a898e19d4a6b589c856200ee6_distrito",
+                "name": "dashboards/01f1fd7570cd13c39afad8cf9e60f532/datasets/01f1fd7570cd1501b043fbd54ff60dd5_distrito",
                 "query": {
                   "datasetName": "5a85644d",
                   "fields": [
@@ -300,9 +310,26 @@
                 }
               },
               {
-                "name": "dashboards/01f1fc6a05a116bebbf5b7829add414b/datasets/01f1fc6aaed01d2ca46a5cbb72226553_distrito",
+                "name": "dashboards/01f1fd7570cd13c39afad8cf9e60f532/datasets/01f1fd7570cd150387a46b9a44a4a00a_distrito",
                 "query": {
                   "datasetName": "df44417b",
+                  "fields": [
+                    {
+                      "name": "distrito",
+                      "expression": "`distrito`"
+                    },
+                    {
+                      "name": "distrito_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1fd7570cd13c39afad8cf9e60f532/datasets/01f1fd75e49812ba9e9bbb89b6da5bb6_distrito",
+                "query": {
+                  "datasetName": "06dd32bb",
                   "fields": [
                     {
                       "name": "distrito",
@@ -331,11 +358,15 @@
                 "fields": [
                   {
                     "fieldName": "distrito",
-                    "queryName": "dashboards/01f1fc6a05a116bebbf5b7829add414b/datasets/01f1fc6a898e19d4a6b589c856200ee6_distrito"
+                    "queryName": "dashboards/01f1fd7570cd13c39afad8cf9e60f532/datasets/01f1fd7570cd1501b043fbd54ff60dd5_distrito"
                   },
                   {
                     "fieldName": "distrito",
-                    "queryName": "dashboards/01f1fc6a05a116bebbf5b7829add414b/datasets/01f1fc6aaed01d2ca46a5cbb72226553_distrito"
+                    "queryName": "dashboards/01f1fd7570cd13c39afad8cf9e60f532/datasets/01f1fd7570cd150387a46b9a44a4a00a_distrito"
+                  },
+                  {
+                    "fieldName": "distrito",
+                    "queryName": "dashboards/01f1fd7570cd13c39afad8cf9e60f532/datasets/01f1fd75e49812ba9e9bbb89b6da5bb6_distrito"
                   }
                 ]
               }
@@ -346,6 +377,97 @@
             "y": 0,
             "width": 4,
             "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "anuncios-vivienda-completa-corta-estancia-ine",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "06dd32bb",
+                  "fields": [
+                    {
+                      "name": "distrito",
+                      "expression": "`distrito`"
+                    },
+                    {
+                      "name": "anuncios_por_vivienda_2025",
+                      "expression": "`anuncios_por_vivienda_2025`"
+                    },
+                    {
+                      "name": "anuncios_por_vivienda_2026",
+                      "expression": "`anuncios_por_vivienda_2026`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size: 18px;\">Anuncios de vivienda completa y corta estancia por vivienda del INE</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "distrito",
+                  "axis": {
+                    "title": "Distrito"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "anuncios_por_vivienda_2025"
+                    },
+                    {
+                      "fieldName": "anuncios_por_vivienda_2026"
+                    }
+                  ],
+                  "axis": {
+                    "title": "Anuncios por vivienda del INE"
+                  }
+                },
+                "color": {
+                  "legend": {
+                    "title": "",
+                    "hideTitle": true,
+                    "hide": false
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 24,
+            "width": 10,
+            "height": 8
           }
         }
       ],
