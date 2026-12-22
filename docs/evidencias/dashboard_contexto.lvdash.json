@@ -1,0 +1,484 @@
+{
+  "datasets": [
+    {
+      "name": "5a85644d",
+      "displayName": "Conjunto contexto_distrito",
+      "queryLines": [
+        "SELECT * FROM workspace.vut_madrid.vw_contexto_distrito"
+      ]
+    },
+    {
+      "name": "df44417b",
+      "displayName": "Conjunto densidad_vs_alquiler",
+      "queryLines": [
+        "SELECT * FROM workspace.vut_madrid.vw_densidad_vs_alquiler"
+      ]
+    },
+    {
+      "name": "06dd32bb",
+      "displayName": "Conjunto anuncios_vs_ine",
+      "queryLines": [
+        "SELECT * FROM workspace.vut_madrid.vw_anuncios_vs_ine"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "ab28fe8b",
+      "displayName": "Pisos turísticos y alquiler en Madrid - contexto",
+      "layout": [
+        {
+          "widget": {
+            "name": "viviendas-turisticas-por-1000-habitantes-ine-2026m05-padron-202",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "5a85644d",
+                  "fields": [
+                    {
+                      "name": "distrito",
+                      "expression": "`distrito`"
+                    },
+                    {
+                      "name": "viv_ine_por_1000_hab",
+                      "expression": "`viv_ine_por_1000_hab`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size: 18px;\">Viviendas turísticas por 1.000 habitantes (INE 2026M05 ÷ padrón 2026)</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "distrito",
+                  "axis": {
+                    "title": "Distrito"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "viv_ine_por_1000_hab",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "axis": {
+                    "hideTitle": false,
+                    "title": "Por 1.000 habitantes",
+                    "hideLabels": true
+                  },
+                  "scale": {
+                    "type": "quantitative",
+                    "reverse": false
+                  }
+                },
+                "label": {
+                  "show": false,
+                  "showTotal": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 1,
+            "width": 10,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "densidad-turistica-subida-alquiler-2015-2024-descriptiva",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "df44417b",
+                  "fields": [
+                    {
+                      "name": "distrito",
+                      "expression": "`distrito`"
+                    },
+                    {
+                      "name": "viv_ine_por_1000_hab",
+                      "expression": "`viv_ine_por_1000_hab`"
+                    },
+                    {
+                      "name": "variacion_acumulada_2015_2024",
+                      "expression": "`variacion_acumulada_2015_2024`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size: 18px;\">Densidad turística y subida del alquiler 2015-2024 (descriptiva, no causal)</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "viv_ine_por_1000_hab",
+                  "axis": {
+                    "title": "Viviendas turísticas por 1.000 habitantes"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "variacion_acumulada_2015_2024",
+                  "axis": {
+                    "title": "Subida del alquiler 2015-2024 (%)"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "extra": [
+                  {
+                    "fieldName": "distrito"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 7,
+            "width": 10,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "unidades-licencias-municipales-viviendas-turisticas-ine-2026m05",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "5a85644d",
+                  "fields": [
+                    {
+                      "name": "distrito",
+                      "expression": "`distrito`"
+                    },
+                    {
+                      "name": "sum(unidades_vut)",
+                      "expression": "SUM(`unidades_vut`)"
+                    },
+                    {
+                      "name": "sum(viviendas_ine_2026m05)",
+                      "expression": "SUM(`viviendas_ine_2026m05`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "SUM(`viviendas_ine_2026m05`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size: 18px;\">Unidades de licencias municipales frente a viviendas turísticas del INE (2026M05)</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "distrito",
+                  "axis": {
+                    "title": "Distrito"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "sum(viviendas_ine_2026m05)"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "sum(unidades_vut)",
+                      "displayName": "Unidades con licencia municipal"
+                    },
+                    {
+                      "fieldName": "sum(viviendas_ine_2026m05)",
+                      "displayName": "Viviendas turísticas del INE (2026M05)"
+                    }
+                  ],
+                  "axis": {
+                    "title": "Viviendas",
+                    "hideTitle": false,
+                    "hideLabels": true
+                  }
+                },
+                "color": {
+                  "legend": {
+                    "title": ""
+                  }
+                },
+                "label": {
+                  "show": true,
+                  "color": {
+                    "type": "derived-from-mark"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 15,
+            "width": 10,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "distrito",
+            "queries": [
+              {
+                "name": "dashboards/01f1fd7570cd13c39afad8cf9e60f532/datasets/01f1fd7570cd1501b043fbd54ff60dd5_distrito",
+                "query": {
+                  "datasetName": "5a85644d",
+                  "fields": [
+                    {
+                      "name": "distrito",
+                      "expression": "`distrito`"
+                    },
+                    {
+                      "name": "distrito_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1fd7570cd13c39afad8cf9e60f532/datasets/01f1fd7570cd150387a46b9a44a4a00a_distrito",
+                "query": {
+                  "datasetName": "df44417b",
+                  "fields": [
+                    {
+                      "name": "distrito",
+                      "expression": "`distrito`"
+                    },
+                    {
+                      "name": "distrito_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1fd7570cd13c39afad8cf9e60f532/datasets/01f1fd75e49812ba9e9bbb89b6da5bb6_distrito",
+                "query": {
+                  "datasetName": "06dd32bb",
+                  "fields": [
+                    {
+                      "name": "distrito",
+                      "expression": "`distrito`"
+                    },
+                    {
+                      "name": "distrito_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Distrito</span>",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "distrito",
+                    "queryName": "dashboards/01f1fd7570cd13c39afad8cf9e60f532/datasets/01f1fd7570cd1501b043fbd54ff60dd5_distrito"
+                  },
+                  {
+                    "fieldName": "distrito",
+                    "queryName": "dashboards/01f1fd7570cd13c39afad8cf9e60f532/datasets/01f1fd7570cd150387a46b9a44a4a00a_distrito"
+                  },
+                  {
+                    "fieldName": "distrito",
+                    "queryName": "dashboards/01f1fd7570cd13c39afad8cf9e60f532/datasets/01f1fd75e49812ba9e9bbb89b6da5bb6_distrito"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "anuncios-vivienda-completa-corta-estancia-ine",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "06dd32bb",
+                  "fields": [
+                    {
+                      "name": "distrito",
+                      "expression": "`distrito`"
+                    },
+                    {
+                      "name": "anuncios_por_vivienda_2025",
+                      "expression": "`anuncios_por_vivienda_2025`"
+                    },
+                    {
+                      "name": "anuncios_por_vivienda_2026",
+                      "expression": "`anuncios_por_vivienda_2026`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size: 18px;\">Anuncios de vivienda completa y corta estancia por vivienda del INE</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "distrito",
+                  "axis": {
+                    "title": "Distrito"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "anuncios_por_vivienda_2025"
+                    },
+                    {
+                      "fieldName": "anuncios_por_vivienda_2026"
+                    }
+                  ],
+                  "axis": {
+                    "title": "Anuncios por vivienda del INE"
+                  }
+                },
+                "color": {
+                  "legend": {
+                    "title": "",
+                    "hideTitle": true,
+                    "hide": false
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 24,
+            "width": 10,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
