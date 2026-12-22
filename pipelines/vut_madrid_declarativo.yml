@@ -1,0 +1,18 @@
+id: c41a9c71-127e-4fb5-9e74-f0e88510c9d2
+pipeline_type: WORKSPACE
+name: vut_madrid_declarativo
+configuration:
+  origen: workspace.vut_madrid
+libraries:
+  - notebook:
+      path: /Workspace/Users/d.martinmontalban@cunef.edu/Proyecto-ETL/pipelines/vut_madrid_declarativo
+schema: vut_madrid_dlt
+continuous: false
+development: false
+photon: true
+channel: CURRENT
+catalog: workspace
+serverless: true
+root_path: /Workspace/Users/d.martinmontalban@cunef.edu/Proyecto-ETL/pipelines
+parent_path: /Workspace/Users/d.martinmontalban@cunef.edu
+path: /Workspace/Users/d.martinmontalban@cunef.edu/vut_madrid_declarativo
