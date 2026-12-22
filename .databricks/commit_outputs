@@ -14,4 +14,20 @@
 # Uncomment the following pattern to include output for all notebooks
 # **
  
-notebooks/**
+notebooks/00_config.ipynb
+notebooks/01a_bronze_ayuntamiento.ipynb
+notebooks/01b_bronze_airbnb_ine.ipynb
+notebooks/02a_perfilado_ayuntamiento.ipynb
+notebooks/02b_perfilado_airbnb_ine.ipynb
+notebooks/03a_silver_ayuntamiento.ipynb
+notebooks/03b_silver_airbnb_ine.ipynb
+notebooks/04_metricas_calidad.ipynb
+notebooks/05_reproceso_cuarentena.ipynb
+notebooks/06_diseño_modelo.ipynb
+notebooks/07a_gold_dim_comunes.ipynb
+notebooks/07b_gold_dim_anuncio.ipynb
+notebooks/08a_gold_hechos_contexto.ipynb
+notebooks/08b_gold_hechos_anuncios.ipynb
+notebooks/09_gold_calidad.ipynb
+notebooks/10a_consultas_anuncios.ipynb
+notebooks/10b_consultas_contexto.ipynb
