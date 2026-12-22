@@ -39,6 +39,7 @@ Los ficheros originales no se incluyen en el repositorio: se descargan al volume
 | Ruta | Contenido |
 |---|---|
 | `notebooks/` | Los notebooks del pipeline, del `00` al `11` (ver «Orden de ejecución») |
+| `databricks.yml` | Bundle que despliega el Job en dos entornos, `dev` y `prod`, cambiando solo el catálogo y el esquema |
 | `jobs/vut_madrid_pipeline.yml` | Definición del Job que ejecuta el pipeline completo (15 tareas), exportada de Databricks |
 | `pipelines/` | Pipeline declarativo (Lakeflow) con licencias y SCD2 de anuncios, y su definición (`vut_madrid_declarativo.yml`) |
 | `sql/preguntas_negocio.sql` | Las consultas de las 5 preguntas de negocio, para ejecutarlas en el SQL editor |
