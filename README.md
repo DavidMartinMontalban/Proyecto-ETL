@@ -51,7 +51,7 @@ Los ficheros originales no se incluyen en el repositorio: se descargan al volume
 
 ## Cómo ejecutarlo
 
-**Requisitos:** - Este repositorio añadido como carpeta Git: *Workspace → Create → Git folder* → URL `https://github.com/DavidMartinMontalban/Proyecto-ETL` (es público, no pide credenciales). Para la versión entregada, cambia a la rama o tag `entrega-t1`.
+**Requisitos:** - Este repositorio añadido como carpeta Git: *Workspace → Create → Git folder* → URL `https://github.com/DavidMartinMontalban/Proyecto-ETL` (es público, no pide credenciales). Para una versión entregada, cambia al tag `entrega-t1` (Trabajo 1) o `entrega-t2` (Trabajo 2).
 
 **Antes de empezar (una sola vez):** el INE no permite la descarga desde Databricks Free Edition (error de certificado SSL). Hay que bajar los dos Excel en el ordenador y subirlos a mano:
 
@@ -139,7 +139,7 @@ Cada respuesta correcta de las APIs del INE se copia también en `api_fallback/`
 | `01b` no encuentra `exp_viv_turistica_tabla5_*.xlsx` | Falta el paso 0: sube los dos Excel a `raw/ine_viviendas_turisticas/` con esos nombres |
 | Una descarga falla tras los 3 reintentos | El error dice la ruta exacta: descarga el fichero en el ordenador desde la URL de la tabla de fuentes, súbelo a esa ruta del volumen y vuelve a ejecutar el notebook |
 | La API del INE no responde | Se usa la copia de `api_fallback/`. En la primera ejecución todavía no existe esa copia: espera unos minutos y vuelve a ejecutar |
-| Un notebook da error por una tabla que no existe | No se ha ejecutado el anterior: sigue el orden de los pasos 1 a 9 |
+| Un notebook da error por una tabla que no existe | No se ha ejecutado el anterior: sigue el orden de los pasos 1 a 18 |
 | La descarga de una foto de Inside Airbnb da error 404 | La foto ya no está en la web de Inside Airbnb. Descárgala de la Release `datos-airbnb`, quítale la fecha del nombre (`listings.csv.gz` o `calendar.csv.gz`) y súbela a `raw/airbnb/<foto>/`, creando la carpeta con la fecha de la foto. Después vuelve a ejecutar `01b` |
 | `09_gold_calidad` falla | Algún control de gold no cuadra: la tabla `gold_calidad` dice cuál, con su valor y el esperado |
 | `07b` falla en modo `incremental` con «El lote … es anterior a la última versión cargada» | Se ha pedido un lote más antiguo que el último aplicado, lo que desordenaría la historia de la SCD2. Usa una `fecha_foto` igual o posterior, o ejecuta con `modo = full` |
