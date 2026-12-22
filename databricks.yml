@@ -1,0 +1,22 @@
+bundle:
+  name: vut_madrid
+
+include:
+  - jobs/*.yml
+
+variables:
+  catalog:
+    description: Catálogo de Unity Catalog del entorno
+    default: workspace
+  schema:
+    description: Esquema del entorno
+    default: vut_madrid
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
+    variables:
+      schema: vut_madrid_prod

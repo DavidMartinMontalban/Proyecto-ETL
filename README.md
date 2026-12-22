@@ -63,7 +63,7 @@ Los ficheros originales no se incluyen en el repositorio: se descargan al volume
 
 El Job `vut_madrid_pipeline` ejecuta el pipeline completo, de bronze a las consultas, en 15 tareas con dependencias. Lee los notebooks directamente de la rama `main` de este repositorio, que es público, así que no necesita credenciales.
 
-1. *Jobs & Pipelines → Create → Job* → menú **⋮ → Edit as YAML** → pega el contenido de `jobs/vut_madrid_pipeline.yml` → guarda. Antes de guardar, cambia el correo de `on_failure` y las rutas de `parent_path` por las de tu usuario.
+1. *Jobs & Pipelines → Create → Job* → menú **⋮ → Edit as YAML** → pega el contenido de `jobs/vut_madrid_pipeline.yml` → guarda. Antes de guardar, cambia el correo de `on_failure` y las rutas de `parent_path` por las de tu usuario, y en `parameters` sustituye `${var.catalog}` por `workspace` y `${var.schema}` por `vut_madrid`, porque esas variables solo se resuelven al desplegar con el bundle.
 2. **Run now**. Con los parámetros por defecto (`modo = full`) reconstruye todo desde cero en unos 20 minutos.
 3. **Run now with different parameters** con `modo = incremental` y `fecha_foto = 2026-09-17` aplica solo ese lote. Como ya está cargado, no cambia nada (idempotencia).
 4. El resultado de cada ejecución está en la salida de la última tarea, `auditoria` (`"estado_global": "OK"`), y en la tabla `pipeline_ejecuciones`.
@@ -75,6 +75,8 @@ El Job `vut_madrid_pipeline` ejecuta el pipeline completo, de bronze a las consu
 | `fecha_foto` | `2026-09-17` | Foto de Inside Airbnb que se aplica en modo `incremental` |
 
 Las tareas reintentan una vez, al cabo de un minuto, si fallan. El Job no admite dos ejecuciones a la vez, para que dos `MERGE` no escriban en las mismas tablas. Tiene una programación trimestral **en pausa** (el día 25 de marzo, junio, septiembre y diciembre, después de cada foto de Inside Airbnb) y avisa por correo si falla.
+
+**Despliegue en varios entornos.** El fichero `databricks.yml` convierte el repositorio en un bundle con dos entornos: `dev`, que escribe en `workspace.vut_madrid`, y `prod`, que escribe en `workspace.vut_madrid_prod`. El Job es el mismo y solo cambian los valores de `catalog` y `schema`. Se despliega con `databricks bundle deploy -t dev` o `-t prod`.
 
 ### Opción B · Notebook a notebook
 **Orden de ejecución.** Se ejecuta todo en orden numérico y, dentro de cada número, **primero la `a` y luego la `b`**. Los notebooks 02a, 02b y 06 son de análisis y no forman parte del Job:

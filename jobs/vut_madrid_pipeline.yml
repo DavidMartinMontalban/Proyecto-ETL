@@ -170,9 +170,9 @@ resources:
         enabled: true
       parameters:
         - name: catalog
-          default: workspace
+          default: "${var.catalog}"
         - name: schema
-          default: vut_madrid
+          default: "${var.schema}"
         - name: modo
           default: full
         - name: fecha_foto
