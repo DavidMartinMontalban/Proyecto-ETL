@@ -4,6 +4,7 @@
 --
 -- Consultas sobre el modelo gold siendo mismas consultas de los notebooks 10a_consultas_anuncios y 10b_consultas_contexto, donde se explica cada pregunta y se interpretan los resultados.
 -- Los resultados de cada consulta están en docs/evidencias/.
+-- P3 y P4 usan la vista vw_contexto_distrito, que crea el notebook 10b_consultas_contexto.
 -- =====================================================================================
 
 USE CATALOG workspace;
@@ -86,7 +87,7 @@ JOIN dim_anuncio a USING (sk_anuncio)
 GROUP BY a.licencia_categoria
 ORDER BY anuncios DESC;
 
--- P2.2 ·  Cruce entre hechos por distrito de anuncios que necesitan licencia, los de vivienda completa y corta estancia, frente a viviendas con licencia municipal
+-- P2.2 · Cruce entre hechos por distrito de anuncios que necesitan licencia, los de vivienda completa y corta estancia, frente a viviendas con licencia municipal
 WITH foto AS (
   SELECT * FROM fact_anuncio_foto WHERE fecha_foto = (SELECT MAX(fecha_foto) FROM fact_anuncio_foto)
 ),
