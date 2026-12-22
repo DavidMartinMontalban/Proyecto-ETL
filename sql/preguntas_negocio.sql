@@ -110,9 +110,54 @@ FROM anuncios a
 LEFT JOIN licencias l USING (cod_distrito)
 ORDER BY anuncios_vut_por_vivienda_con_licencia DESC NULLS FIRST;
 
--- P3 · Oferta anunciada frente a oferta oficial
 
--- P4 · Relación con el alquiler
+-- P3.1 · Anuncios de vivienda completa y corta estancia por vivienda turística del INE, por distrito
+WITH anu AS (
+  SELECT g.cod_distrito,
+         SUM(CASE WHEN f.fecha_foto = DATE'2025-12-14' AND f.es_vivienda_completa = 1 AND f.es_corta_estancia = 1 THEN f.n_anuncios ELSE 0 END) AS anuncios_2025_12,
+         SUM(CASE WHEN f.fecha_foto = DATE'2026-06-20' AND f.es_vivienda_completa = 1 AND f.es_corta_estancia = 1 THEN f.n_anuncios ELSE 0 END) AS anuncios_2026_06
+  FROM fact_anuncio_foto f
+  JOIN dim_geografia g ON g.sk_geografia = f.sk_geografia
+  GROUP BY g.cod_distrito)
+SELECT c.cod_distrito, c.distrito,
+       a.anuncios_2025_12, c.viviendas_ine_2025m11,
+       ROUND(a.anuncios_2025_12 / c.viviendas_ine_2025m11, 2) AS anuncios_por_vivienda_2025,
+       a.anuncios_2026_06, c.viviendas_ine_2026m05,
+       ROUND(a.anuncios_2026_06 / c.viviendas_ine_2026m05, 2) AS anuncios_por_vivienda_2026
+FROM vw_contexto_distrito c
+JOIN anu a ON a.cod_distrito = c.cod_distrito
+UNION ALL
+SELECT NULL, 'Madrid (total)', SUM(a.anuncios_2025_12), SUM(c.viviendas_ine_2025m11),
+       ROUND(SUM(a.anuncios_2025_12) / SUM(c.viviendas_ine_2025m11), 2),
+       SUM(a.anuncios_2026_06), SUM(c.viviendas_ine_2026m05),
+       ROUND(SUM(a.anuncios_2026_06) / SUM(c.viviendas_ine_2026m05), 2)
+FROM vw_contexto_distrito c
+JOIN anu a ON a.cod_distrito = c.cod_distrito
+ORDER BY anuncios_por_vivienda_2026 DESC NULLS LAST;
+
+-- P3.2 · Viviendas turísticas del INE por 1.000 habitantes, por distrito, con ranking
+SELECT cod_distrito, distrito, viviendas_ine_2026m05, habitantes_2026, viv_ine_por_1000_hab, ranking_densidad
+FROM (SELECT cod_distrito, distrito, viviendas_ine_2026m05, habitantes_2026, viv_ine_por_1000_hab,
+             RANK() OVER (ORDER BY viv_ine_por_1000_hab DESC) AS ranking_densidad
+      FROM vw_contexto_distrito)
+UNION ALL
+SELECT NULL, 'Madrid (total)', SUM(viviendas_ine_2026m05), SUM(habitantes_2026),
+       ROUND(SUM(viviendas_ine_2026m05) / SUM(habitantes_2026) * 1000, 2), NULL
+FROM vw_contexto_distrito
+ORDER BY ranking_densidad NULLS LAST;
+
+
+-- P4.1 · Ranking de densidad turística frente a ranking de subida del alquiler 2015-2024, por distrito
+SELECT cod_distrito, distrito,
+       viv_ine_por_1000_hab, ranking_densidad,
+       variacion_anual_2024, variacion_acumulada_2015_2024, ranking_variacion,
+       ranking_densidad - ranking_variacion AS diferencia_posiciones
+FROM (SELECT cod_distrito, distrito, viv_ine_por_1000_hab, variacion_anual_2024, variacion_acumulada_2015_2024,
+             RANK() OVER (ORDER BY viv_ine_por_1000_hab DESC) AS ranking_densidad,
+             RANK() OVER (ORDER BY variacion_acumulada_2015_2024 DESC) AS ranking_variacion
+      FROM vw_contexto_distrito)
+ORDER BY ranking_densidad;
+
 
 -- P5.1 · Altas, bajas y cambios entre fotos consecutivas en Madrid
 WITH fotos AS (
