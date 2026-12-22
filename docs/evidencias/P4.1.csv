@@ -1,0 +1,22 @@
+cod_distrito,distrito,viv_ine_por_1000_hab,ranking_densidad,variacion_anual_2024,variacion_acumulada_2015_2024,ranking_variacion,diferencia_posiciones
+01,Centro,30.59,1,4.1,22.51,10,-9
+06,Tetuán,4.91,2,4,24.3,1,1
+04,Salamanca,4.46,3,4.2,23.79,4,-1
+07,Chamberí,4.32,4,4.1,24.07,2,2
+02,Arganzuela,3.42,5,3.7,23.25,7,-2
+03,Retiro,2.84,6,3.9,23.21,8,-2
+05,Chamartín,2.42,7,3.9,23.06,9,-2
+09,Moncloa - Aravaca,2.27,8,3.5,21.04,19,-11
+15,Ciudad Lineal,1.79,9,3.3,21.26,16,-7
+12,Usera,1.75,10,3.3,22.45,13,-3
+21,Barajas,1.74,11,3.4,19.52,21,-10
+11,Carabanchel,1.59,12,3.4,23.37,6,6
+20,San Blas - Canillejas,1.52,13,3.2,22.02,14,-1
+13,Puente de Vallecas,1.5,14,3.5,23.61,5,9
+10,Latina,1.23,15,3.3,22.51,10,5
+16,Hortaleza,1.21,16,3.4,21.24,18,-2
+17,Villaverde,0.85,17,3.3,21.25,17,0
+14,Moratalaz,0.62,18,2.9,22.47,12,6
+08,Fuencarral - El Pardo,0.59,19,3.2,20.94,20,-1
+18,Villa de Vallecas,0.55,20,3.2,24.01,3,17
+19,Vicálvaro,0.36,21,3.5,21.99,15,6
