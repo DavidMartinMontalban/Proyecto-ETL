@@ -139,21 +139,33 @@
             "spec": {
               "frame": {
                 "showTitle": true,
+                "showDescription": false,
                 "title": {
                   "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size: 18px;\">Densidad turística y subida del alquiler 2015-2024 (descriptiva, no causal)</span></span>",
                   "fields": []
                 }
               },
               "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 2
+                  }
+                ]
+              },
               "widgetType": "scatter",
               "encodings": {
                 "x": {
                   "fieldName": "viv_ine_por_1000_hab",
                   "axis": {
-                    "title": "Viviendas turísticas por 1.000 habitantes"
+                    "title": "Viviendas turísticas por 1.000 habitantes (escala logarítmica)"
                   },
                   "scale": {
-                    "type": "quantitative"
+                    "type": "quantitative",
+                    "fn": {
+                      "type": "symlog"
+                    }
                   }
                 },
                 "y": {
@@ -164,6 +176,9 @@
                   "scale": {
                     "type": "quantitative"
                   }
+                },
+                "label": {
+                  "show": false
                 },
                 "extra": [
                   {
@@ -427,7 +442,30 @@
                   "scale": {
                     "type": "categorical",
                     "sort": {
-                      "by": "y-reversed"
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "Salamanca",
+                        "Centro",
+                        "Chamartín",
+                        "Arganzuela",
+                        "Retiro",
+                        "Chamberí",
+                        "Tetuán",
+                        "Moncloa - Aravaca",
+                        "Ciudad Lineal",
+                        "Puente de Vallecas",
+                        "Usera",
+                        "San Blas - Canillejas",
+                        "Hortaleza",
+                        "Fuencarral - El Pardo",
+                        "Villa de Vallecas",
+                        "Carabanchel",
+                        "Barajas",
+                        "Villaverde",
+                        "Latina",
+                        "Moratalaz",
+                        "Vicálvaro"
+                      ]
                     }
                   }
                 },
@@ -437,10 +475,12 @@
                   },
                   "fields": [
                     {
-                      "fieldName": "anuncios_por_vivienda_2025"
+                      "fieldName": "anuncios_por_vivienda_2025",
+                      "displayName": "Diciembre 2025 (INE 2025M11)"
                     },
                     {
-                      "fieldName": "anuncios_por_vivienda_2026"
+                      "fieldName": "anuncios_por_vivienda_2026",
+                      "displayName": "Junio 2026 (INE 2026M05)"
                     }
                   ],
                   "axis": {
