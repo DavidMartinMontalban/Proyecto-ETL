@@ -1,0 +1,129 @@
+resources:
+  jobs:
+    vut_madrid_pipeline:
+      name: vut_madrid_pipeline
+      email_notifications:
+        on_failure:
+          - d.martinmontalban@cunef.edu
+      tasks:
+        - task_key: config
+          notebook_task:
+            notebook_path: notebooks/00_config
+            source: GIT
+          environment_key: Default
+        - task_key: bronze_airbnb_ine
+          depends_on:
+            - task_key: config
+          notebook_task:
+            notebook_path: notebooks/01b_bronze_airbnb_ine
+            source: GIT
+          environment_key: Default
+        - task_key: bronze_ayuntamiento
+          depends_on:
+            - task_key: config
+          notebook_task:
+            notebook_path: notebooks/01a_bronze_ayuntamiento
+            source: GIT
+          environment_key: Default
+        - task_key: consultas_contexto
+          depends_on:
+            - task_key: gold_calidad
+          notebook_task:
+            notebook_path: notebooks/10b_consultas_contexto
+            source: GIT
+          environment_key: Default
+        - task_key: silver_ayuntamiento
+          depends_on:
+            - task_key: bronze_ayuntamiento
+          notebook_task:
+            notebook_path: notebooks/03a_silver_ayuntamiento
+            source: GIT
+          environment_key: Default
+        - task_key: silver_airbnb_ine
+          depends_on:
+            - task_key: silver_ayuntamiento
+            - task_key: bronze_airbnb_ine
+          notebook_task:
+            notebook_path: notebooks/03b_silver_airbnb_ine
+            source: GIT
+          environment_key: Default
+        - task_key: calidad_silver
+          depends_on:
+            - task_key: silver_airbnb_ine
+            - task_key: silver_ayuntamiento
+          notebook_task:
+            notebook_path: notebooks/04_metricas_calidad
+            source: GIT
+          environment_key: Default
+        - task_key: gold_dim_anuncio
+          depends_on:
+            - task_key: calidad_silver
+          notebook_task:
+            notebook_path: notebooks/07b_gold_dim_anuncio
+            source: GIT
+          environment_key: Default
+        - task_key: gold_dim_comunes
+          depends_on:
+            - task_key: calidad_silver
+          notebook_task:
+            notebook_path: notebooks/07a_gold_dim_comunes
+            source: GIT
+          environment_key: Default
+        - task_key: gold_hechos_anuncios
+          depends_on:
+            - task_key: gold_dim_comunes
+            - task_key: gold_dim_anuncio
+          notebook_task:
+            notebook_path: notebooks/08b_gold_hechos_anuncios
+            source: GIT
+          environment_key: Default
+        - task_key: gold_hechos_contexto
+          depends_on:
+            - task_key: gold_dim_comunes
+          notebook_task:
+            notebook_path: notebooks/08a_gold_hechos_contexto
+            source: GIT
+          environment_key: Default
+        - task_key: gold_calidad
+          depends_on:
+            - task_key: gold_hechos_contexto
+            - task_key: gold_hechos_anuncios
+          notebook_task:
+            notebook_path: notebooks/09_gold_calidad
+            source: GIT
+          environment_key: Default
+        - task_key: consultas_anuncios
+          depends_on:
+            - task_key: gold_calidad
+          notebook_task:
+            notebook_path: notebooks/10a_consultas_anuncios
+            source: GIT
+          environment_key: Default
+        - task_key: reproceso_cuarentena
+          depends_on:
+            - task_key: calidad_silver
+          notebook_task:
+            notebook_path: notebooks/05_reproceso_cuarentena
+            source: GIT
+          environment_key: Default
+      git_source:
+        git_url: https://github.com/DavidMartinMontalban/Proyecto-ETL.git
+        git_provider: gitHub
+        git_branch: main
+      queue:
+        enabled: true
+      parameters:
+        - name: catalog
+          default: workspace
+        - name: schema
+          default: vut_madrid
+        - name: modo
+          default: full
+        - name: fecha_foto
+          default: 2026-09-17
+      environments:
+        - environment_key: Default
+          spec:
+            environment_version: "6"
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/d.martinmontalban@cunef.edu
