@@ -127,3 +127,8 @@ resources:
             environment_version: "6"
       performance_target: PERFORMANCE_OPTIMIZED
       parent_path: /Workspace/Users/d.martinmontalban@cunef.edu
+      triggers:
+        - pause_status: UNPAUSED
+          schedule:
+            quartz_cron_expression: 0 0 6 25 3,6,9,12 ?
+            timezone_id: Europe/Paris
