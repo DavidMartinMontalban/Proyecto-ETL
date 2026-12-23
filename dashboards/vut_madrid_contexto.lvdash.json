@@ -20,6 +20,13 @@
       "queryLines": [
         "SELECT * FROM workspace.vut_madrid.vw_anuncios_vs_ine"
       ]
+    },
+    {
+      "name": "1c9123f8",
+      "displayName": "Conjunto legalidad_distrito",
+      "queryLines": [
+        "SELECT * FROM workspace.vut_madrid.vw_legalidad_distrito"
+      ]
     }
   ],
   "pages": [
@@ -506,6 +513,82 @@
           "position": {
             "x": 1,
             "y": 24,
+            "width": 10,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "anuncios-vivienda-completa-corta-estancia-licencia-municipal-20",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "1c9123f8",
+                  "fields": [
+                    {
+                      "name": "distrito",
+                      "expression": "`distrito`"
+                    },
+                    {
+                      "name": "anuncios_vut_por_vivienda_con_licencia",
+                      "expression": "`anuncios_vut_por_vivienda_con_licencia`"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`distrito` IN (`distrito`) OR TRUE"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size: 18px;\">Anuncios de vivienda completa y corta estancia por vivienda con licencia municipal (septiembre de 2026)</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "distrito",
+                  "axis": {
+                    "title": "Distrito"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "anuncios_vut_por_vivienda_con_licencia",
+                  "axis": {
+                    "title": "Anuncios por vivienda con licencia"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": false,
+                  "showTotal": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 32,
             "width": 10,
             "height": 8
           }
